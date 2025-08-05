@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  cursor: none !important;
+}
+
+@layer utilities {
+  .cyber-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .cyber-font {
+    font-family: "Courier New", Consolas, "SF Mono", Monaco, Inconsolata, "Roboto Mono", "Source Code Pro", monospace;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .cyber-button {
+    position: relative;
+    transition: transform 0.15s ease-out, filter 0.15s ease-out;
+  }
+
+  .cyber-button:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
+  }
+
+  .glitch-border {
+    animation: glitch-border 0.3s ease-in-out;
+  }
+
+  .boot-up-text {
+    animation: boot-up 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .scanline-animation {
+    animation: scanline 3s linear infinite;
+  }
+
+  .grow-underline {
+    animation: growUnderline 1.5s ease-in-out forwards;
+  }
+
+  .glitch-effect {
+    animation: digital-glitch 0.3s ease-in-out;
+  }
+
+  .holographic-flicker {
+    animation: holographic-flicker 0.1s infinite;
+  }
+
+  @keyframes glitch-border {
+    0%,
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    20% {
+      transform: translateX(-2px);
+      opacity: 0.8;
+    }
+    40% {
+      transform: translateX(2px);
+      opacity: 0.6;
+    }
+    60% {
+      transform: translateX(-1px);
+      opacity: 0.8;
+    }
+    80% {
+      transform: translateX(1px);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes boot-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      filter: blur(5px);
+    }
+    50% {
+      opacity: 0.7;
+      transform: translateY(10px) scale(0.98);
+      filter: blur(2px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100vh);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+
+  @keyframes growUnderline {
+    0% {
+      width: 0%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scaleY(1);
+    }
+    50% {
+      transform: scaleY(1.5);
+    }
+  }
+
+  @keyframes digital-glitch {
+    0%,
+    100% {
+      transform: translateX(0);
+      filter: hue-rotate(0deg);
+    }
+    20% {
+      transform: translateX(-2px);
+      filter: hue-rotate(90deg);
+    }
+    40% {
+      transform: translateX(2px);
+      filter: hue-rotate(180deg);
+    }
+    60% {
+      transform: translateX(-1px);
+      filter: hue-rotate(270deg);
+    }
+    80% {
+      transform: translateX(1px);
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 5px rgba(220, 38, 38, 0.5), 0 0 10px rgba(220, 38, 38, 0.3), 0 0 15px rgba(220, 38, 38, 0.1);
+    }
+    50% {
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.8), 0 0 20px rgba(220, 38, 38, 0.6), 0 0 30px rgba(220, 38, 38, 0.4);
+    }
+  }
+
+  @keyframes holographic-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #dc2626;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ef4444;
+  }
+
+  /* Selection Styling */
+  ::selection {
+    background: rgba(220, 38, 38, 0.3);
+    color: #fff;
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(220, 38, 38, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.8);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.glow-animation {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-scanline {
+  animation: scanline 3s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
